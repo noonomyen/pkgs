@@ -1,0 +1,23 @@
+# Maintainer: noonomyen <nomyen@noonomyen.com>
+
+pkgname=noonomyen-keyring
+pkgver=20261228
+pkgrel=1
+pkgdesc="PGP keyring for the noonomyen package repository"
+arch=(any)
+url="https://github.com/noonomyen/pkgs"
+depends=(pacman)
+install=noonomyen-keyring.install
+source=(
+  noonomyen.gpg
+  noonomyen-trusted
+  noonomyen-revoked
+)
+b2sums=('13cc168047f63de7194ccdb069fe2640d64ce80d4560f78db516cbe6c64e20e1873595ebe2a6ba302f71d6aa93326ba6f2def0b965952cccdb9ca073b20676c2'
+        '044061b632f8f040ee9967604d8e8747f99c7a123a1c4eb22607510d0aad7f2c9d7a5785e5392a554a02f78a6cda580a4e11c6835dbd6257c17ac579fadfd760'
+        '786a02f742015903c6c6fd852552d272912f4740e15847618a86e217f71f5419d25e1031afee585313896444934eb04b903a685b1448b755d56f701afe9be2ce')
+
+package() {
+  install -Dm644 noonomyen.gpg noonomyen-trusted noonomyen-revoked \
+    -t "$pkgdir/usr/share/pacman/keyrings/"
+}
